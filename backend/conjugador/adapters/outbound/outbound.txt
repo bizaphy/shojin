@@ -1,0 +1,2 @@
+  Este es el paquete de los adaptadores de salida: repositorio_json.py y aleatorio.py, que implementan los dos puertos. La subcarpeta data/ no necesita __init__.py, porque solo guarda
+  el JSON y no tiene código Python que importar.

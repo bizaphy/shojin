@@ -1,0 +1,2 @@
+  Este es el paquete de los adaptadores de entrada. Aquí irán las rutas de FastAPI (rutas.py), los esquemas de Pydantic (esquemas.py) y la raíz de composición (dependencias.py y
+  modulo.py), que conecta cada puerto con su adaptador.
