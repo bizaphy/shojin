@@ -1,4 +1,12 @@
-"""Formas gramaticales que sabe producir el conjugador."""
+"""Formas gramaticales que sabe producir el conjugador.
+
+Qué hay aquí:
+- Forma               → define la lista cerrada de formas (ます, ない, て...) con Enum.
+- Forma.etiqueta      → devuelve el nombre legible de la forma para mostrarlo en pantalla.
+- ETIQUETAS           → tabla que asocia cada Forma con su nombre legible.
+
+Python puro: este archivo no importa FastAPI, SQLAlchemy ni nada de infraestructura.
+"""
 
 from enum import Enum
 
@@ -17,7 +25,7 @@ class Forma(str, Enum):
     CAUSATIVA = "causativa"
     CONDICIONAL_BA = "condicional_ba"
 
-    @property
+    @property  # para llamar sin parentesis
     def etiqueta(self) -> str:
         return ETIQUETAS[self]
 
