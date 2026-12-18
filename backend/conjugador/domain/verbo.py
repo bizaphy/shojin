@@ -1,11 +1,19 @@
 """Entidad Verbo y su clasificación (godan, ichidan, する, 来る).
 
+Qué hay aquí:
+- Nivel y TipoVerbo   → define listas cerradas de opciones con Enum.
+- Constantes          → define tablas de consulta para validar y clasificar verbos.
+- clasificar()        → decide el tipo de verbo (godan, ichidan, する, 来る) según filtros en orden.
+- Verbo               → molde inmutable con los 6 datos de un verbo.
+- Verbo.crear()       → valida los datos (lanza VerboInvalido si fallan) y calcula el tipo con clasificar().
+
 Python puro: este archivo no importa FastAPI, SQLAlchemy ni nada de infraestructura.
 """
 
 from dataclasses import dataclass
 from enum import Enum
 
+# del mismo paquete
 from .errores import VerboInvalido
 
 
@@ -72,6 +80,7 @@ def clasificar(forma_diccionario: str, kana: str) -> TipoVerbo:
 
 
 # molde -- "un Verbo (objeto, instancia), cuando exista, tendrá estos 6 datos"
+# @dataclass genera __init__ a partir de los campos; frozen=True = inmutable
 @dataclass(frozen=True)
 class Verbo:
     forma_diccionario: str  # 書く (con kanji)
@@ -81,7 +90,7 @@ class Verbo:
     nivel: Nivel
     tipo: TipoVerbo
 
-    # controles
+    # controles, metodo fabrica @classmethod: se llama sobre la clase (Verbo.crear(...)), no sobre un objeto y recibe cls, no self.
     @classmethod
     def crear(cls, forma_diccionario: str, kana: str, romaji: str, significado: str, nivel: Nivel) -> "Verbo":
         """Valida los datos y clasifica el verbo. Es la única forma de construir uno."""
